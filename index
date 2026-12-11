@@ -764,8 +764,16 @@
         import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Initialize Firebase with environment globals
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'christmas-emoji-party';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const appId = "christmas-emoji-party";
+        const firebaseConfig = {
+  apiKey: "AIzaSyCfi7slEMnTCT5FNprump0Y97Yc57eKdrs",
+  authDomain: "holiday-emoji-trivia.firebaseapp.com",
+  projectId: "holiday-emoji-trivia",
+  storageBucket: "holiday-emoji-trivia.firebasestorage.app",
+  messagingSenderId: "571970395817",
+  appId: "1:571970395817:web:2635db7d42230ab45d53b8",
+  measurementId: "G-YH4X0WXHZP"
+};
         let app = null;
         let auth = null;
         let db = null;
@@ -788,15 +796,9 @@
                 return auth.currentUser;
             }
             try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    firebaseReady = true;
-                    return cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    firebaseReady = true;
-                    return cred.user;
-                }
+const cred = await signInAnonymously(auth);
+firebaseReady = true;
+return cred.user;
             } catch (err) {
                 console.error("Auth error:", err);
                 return null;
